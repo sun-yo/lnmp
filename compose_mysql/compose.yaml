@@ -79,7 +79,7 @@ services:
     image: docker.io/library/phpmyadmin:latest
     restart: unless-stopped
     ports:
-      - "127.0.0.1:${PHPMYADMIN_PORT:-8081}:80"
+      - "${PHPMYADMIN_PORT:-8081}:80"
     environment:
       PMA_HOST: mariadb
       PMA_PORT: "3306"
