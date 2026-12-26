@@ -1,0 +1,8 @@
+#重新加载 systemd 配置
+sudo systemctl daemon-reload
+
+#起用服务
+sudo systemctl enable mybinds
+
+#启动服务
+sudo systemctl start mybinds

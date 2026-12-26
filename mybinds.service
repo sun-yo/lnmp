@@ -1,0 +1,11 @@
+[Unit]
+Description=Custom Bind Service
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/ubuntu/script/mntvol.sh
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

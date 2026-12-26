@@ -1,6 +1,6 @@
 # Podman PHP 环境
 
-包含 Nginx、PHP 8.5 FPM/CLI、MariaDB 5.5、Redis 7.4、Certbot 和 phpMyAdmin 5.2。
+包含 Nginx、PHP 8.6 FPM/CLI、MariaDB 11.8、Redis 7.4、Certbot 和 phpMyAdmin 5.2。
 PHP 官方 FPM 镜像同时提供 `php` CLI，共用 PDO、pdo_mysql、Redis、GD 和 ZIP 扩展。GD 支持 PNG、JPEG 和 FreeType。
 
 ## 启动
@@ -21,7 +21,7 @@ PowerShell 复制命令：`Copy-Item .env.example .env`。
 
 phpMyAdmin 使用官方 `latest` 镜像，由镜像内的 Apache 提供 HTTP 服务，默认监听部署主机的 `127.0.0.1:8081`。用 `.env` 中的 `DB_USERNAME` 和 `DB_PASSWORD` 登录。可通过 `PHPMYADMIN_PORT` 修改本机端口。远程部署时可通过 SSH 转发访问。
 
-MariaDB 5.5 已停止维护，配置使用官方镜像的 `linux/amd64` 版本。ARM 主机需要启用 amd64 模拟。数据库使用新的 `mariadb55_data` 卷，避免将原有 11.4 数据目录交给 5.5。若需要导入旧数据，请先检查 SQL 导出与 5.5 的兼容性。
+MariaDB 11.8 首次启动会初始化 `mariadb118_data` 卷。若需要保留 MariaDB 5.5 中的业务数据，请从原实例导出业务库的 SQL，再导入 11.8。
 
 ## SSL 证书自动签发与续期
 
@@ -55,12 +55,12 @@ rootless Podman 在部分 Linux 系统默认不能绑定 80/443，请使用已�
 
 ## PHP CLI
 
-PHP CLI 可使用 Swoole 协程。PHP-FPM 继续处理现有网站请求，Swoole 协程脚本可通过 CLI 运行。
+PHP CLI 通过 OpenSwoole 提供协程支持，保留常用的 `Swoole` 类别名。原来调用 `Swoole\Coroutine\run()` 的脚本需改用 `OpenSwoole\Coroutine::run()`。PHP-FPM 继续处理网站请求。
 
 ```sh
 podman compose exec php php -v
 podman compose exec php php -m
-podman compose exec php php --ri swoole
+podman compose exec php php --ri openswoole
 podman compose exec php php your-script.php
 # 无需启动依赖服务的一次性 CLI 容器
 podman compose run --rm --no-deps php php -v
