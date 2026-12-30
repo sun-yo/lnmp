@@ -37,6 +37,7 @@ services:
     working_dir: /var/www/html
     volumes:
       - ./app:/var/www/html:z
+      - ./app/fron/static:/var/www/html/back/public/static:z
     environment:
       TZ: Asia/Shanghai
       DB_HOST: mariadb
